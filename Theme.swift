@@ -3,13 +3,13 @@ import UIKit
 
 /// Palette originale KinoStan, conçue pour rester lisible en plein jour.
 enum KSTheme {
-    static let accent = Color(hex: 0x0E9F8E)
-    static let navy = adaptive(light: 0x12263A, dark: 0xD7E8F1)
-    static let surface = adaptive(light: 0xFFFFFF, dark: 0x1D2A35)
-    static let canvas = adaptive(light: 0xF2F6F7, dark: 0x101A22)
-    static let ink = adaptive(light: 0x172B3A, dark: 0xE8F0F4)
-    static let muted = adaptive(light: 0x667985, dark: 0xAAB9C2)
-    static let border = adaptive(light: 0xDCE5E8, dark: 0x354652)
+    static let accent = Color(hex: 0xFFBF0F)
+    static let navy = adaptive(light: 0x111111, dark: 0x111111)
+    static let surface = adaptive(light: 0xFFFFFF, dark: 0xFFFFFF)
+    static let canvas = adaptive(light: 0xFFF9E8, dark: 0xFFF9E8)
+    static let ink = adaptive(light: 0x111111, dark: 0x111111)
+    static let muted = adaptive(light: 0x5C5542, dark: 0x5C5542)
+    static let border = adaptive(light: 0xD8C98D, dark: 0xD8C98D)
     private static func adaptive(light: UInt32, dark: UInt32) -> Color {
         Color(uiColor: UIColor { traits in
             let hex = traits.userInterfaceStyle == .dark ? dark : light
@@ -17,7 +17,7 @@ enum KSTheme {
         })
     }
     static func block(_ type: TypeBloc) -> Color {
-        switch type { case .echauffement: return Color(hex: 0xD58A16); case .effort: return Color(hex: 0x16835D); case .recup: return Color(hex: 0x74818B); case .retour_calme: return Color(hex: 0x0E9F8E) }
+        switch type { case .echauffement: return Color(hex: 0xD99800); case .effort: return Color(hex: 0xFFBF0F); case .recup: return Color(hex: 0x938B73); case .retour_calme: return Color(hex: 0xFFBF0F) }
     }
     static func card() -> some ViewModifier { KSCardStyle() }
 }
