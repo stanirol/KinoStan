@@ -1,0 +1,26 @@
+name: EntrainementIndoor
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.8"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+targets:
+  EntrainementIndoor:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    info:
+      properties:
+        NSBluetoothAlwaysUsageDescription: "Connexion Bluetooth au rameur indoor pour lire ses données."
+        UIBackgroundModes:
+          - bluetooth-central
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.entrainementindoor.app
+        PRODUCT_NAME: EntrainementIndoor
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
