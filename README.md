@@ -1,16 +1,14 @@
-# Entraînement Indoor
+# KinoStan
 
-Application native SwiftUI iPhone/iPad (iOS 16), interface française, séances locales et connexion BLE de lecture FTMS.
+Sources de l’application iOS KinoStan, assemblées depuis la révision existante du projet. Le code Swift a été conservé tel quel.
 
-## Générer le projet Xcode
+## Créer le projet dans Xcode
 
-Installer XcodeGen, puis lancer `xcodegen generate` depuis ce dossier et ouvrir `EntrainementIndoor.xcodeproj` dans Xcode. Le manifeste configure iOS 16, iPhone et iPad, la permission Bluetooth et le mode de fond bluetooth-central.
+1. Dans Xcode, créez un projet **iOS > App**, nommé **KinoStan**, avec l’interface **SwiftUI** et une cible iOS **16.0** ou ultérieure.
+2. Ajoutez tous les fichiers `.swift` du dossier `Sources` à la cible KinoStan (et retirez le fichier `App` généré par Xcode si cela crée une deuxième entrée `@main`).
+3. Ajoutez `Info.plist` aux réglages de la cible en tant que fichier d’informations, ou reportez ses valeurs dans les réglages/Info de la cible. Vérifiez le nom d’affichage et l’identifiant de bundle dans les réglages de signature.
+4. Activez **Signing & Capabilities > Background Modes > Uses Bluetooth LE accessories** (Bluetooth central).
+5. Gardez la description d’utilisation Bluetooth `NSBluetoothAlwaysUsageDescription` de l’Info.plist.
+6. Ajoutez `KS_jaune_noir_2_apercu.png` aux ressources du projet et configurez-le comme icône via un jeu d’images **AppIcon** dans `Assets.xcassets` (générez les tailles requises par Xcode si nécessaire).
 
-## Fonctionnalités incluses
-
-- Bibliothèque de cinq entraînements par sport, séances sauvegardées en JSON et historique local.
-- Créateur de blocs/groupes, répétitions, minutage mm:ss, prévisualisation et confirmation à partir de trois HIIT dans les sept derniers jours.
-- Minuteur fondé sur l'horloge, reprise d'activité, alertes sonores/haptiques, export JSON partageable.
-- Décodage FTMS du rameur (2AD1) et lecture plages/caractéristiques; aucune commande n'est envoyée à la machine.
-
-La communication FTMS et les données d'appareils réels doivent être testées avec les modèles ciblés sur un appareil iOS physique.
+Le projet doit être testé sur un appareil iOS physique pour valider la communication Bluetooth.
