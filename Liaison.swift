@@ -1,3 +1,0 @@
-import Foundation
-struct Liaison:Codable{var date:Date;var sport:Sport;var sessionId:UUID;var nom:String;var type:TypeSeance;var dureeSecondes:Int;var distanceMetres:Int?;var rpe:Int?;var terminee:Bool;var controleAccepte:Bool}
-extension Enregistrement{func exporter()throws->URL{let x=Liaison(date:date,sport:sport,sessionId:sessionId,nom:nom,type:type,dureeSecondes:dureeSecondes,distanceMetres:distanceMetres,rpe:rpe,terminee:terminee,controleAccepte:controleAccepte);let u=FileManager.default.temporaryDirectory.appendingPathComponent("seance-\(sessionId).json");try JSONEncoder.iso.encode(x).write(to:u,options:.atomic);return u}}
