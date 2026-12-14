@@ -4,6 +4,10 @@ import { RowerFTMS, type RowerData } from './rower-ftms';
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const input = $('level-input') as HTMLInputElement;
 const connectButton = $('connect') as HTMLButtonElement;
+const bluetoothAvailable = 'bluetooth' in navigator && Boolean(navigator.bluetooth);
+const bluetoothWarning = $('bluetooth-warning');
+bluetoothWarning.toggleAttribute('hidden', bluetoothAvailable);
+connectButton.disabled = !bluetoothAvailable;
 const consent = $('control-enable') as HTMLInputElement;
 const minus = $('minus') as HTMLButtonElement;
 const plus = $('plus') as HTMLButtonElement;
@@ -94,7 +98,7 @@ connectButton.addEventListener('click', async () => {
     $('status-detail').textContent = message;
     addLog('INFO', '', `Connexion impossible : ${message}`);
   } finally {
-    connectButton.disabled = false;
+    connectButton.disabled = !bluetoothAvailable;
   }
 });
 

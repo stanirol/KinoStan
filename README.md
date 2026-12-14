@@ -55,6 +55,17 @@ git commit -m "Décrit la mise à jour"
 git push
 ```
 
+## Publication sur GitHub Pages
+
+Le dépôt inclut un workflow GitHub Actions qui compile l’application et publie le dossier `dist` sur GitHub Pages à chaque `push` sur `main` (ou manuellement depuis l’onglet **Actions**). Pour activer la publication :
+
+1. Pousser le projet sur GitHub, sur la branche `main`.
+2. Dans le dépôt, ouvrir **Settings > Pages**.
+3. Dans **Build and deployment**, choisir **Source: GitHub Actions**.
+4. Vérifier l’exécution du workflow **Deploy to GitHub Pages** dans **Actions**. Une fois terminé, ouvrir l’URL Pages indiquée par GitHub.
+
+La compilation utilise des chemins relatifs afin de fonctionner sous le sous-chemin d’un dépôt GitHub Pages. Le site nécessite HTTPS et un navigateur compatible avec Web Bluetooth. Sur iPhone et iPad, tous les navigateurs iOS, Firefox compris, reposent sur WebKit et ne fournissent pas cette API; le bouton de connexion est donc désactivé et un avertissement s’affiche.
+
 ## Licence
 
 MIT — voir [`LICENSE`](LICENSE).
