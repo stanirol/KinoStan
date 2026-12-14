@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111614" />
+    <meta name="description" content="KinoStan — console Bluetooth FTMS pour rameur." />
+    <title>KinoStan — Console rameur</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar"><a class="wordmark" href="#"><span class="mark">K</span><span>KINOSTAN <small>CONSOLE / FTMS</small></span></a><span class="privacy"><i></i> SESSION LOCALE</span></header>
+      <section class="intro">
+        <div class="intro-copy"><p class="eyebrow">TABLEAU DE BORD · BLUETOOTH LE</p><h1>Le rythme<br>en <em>clair.</em></h1><p class="subhead">Les données du rameur, sans détour.<br>Une console locale conçue pour la séance.</p></div>
+        <div class="connection-card"><div class="connection-state"><span class="pulse" id="status-dot"></span><div><strong id="status-title">En attente du rameur</strong><small id="status-detail">Bluetooth non connecté</small></div></div><button class="button-primary" id="connect">Connecter le rameur <span aria-hidden="true">↗</span></button><p class="micro">Rameur FTMS · Chrome ou Edge</p></div>
+      </section>
+      <section class="telemetry" aria-label="Mesures du rameur"><div class="section-head"><div><span class="eyebrow">MESURES EN DIRECT</span><h2>Votre séance</h2></div><span class="live-chip" id="live-chip">EN ATTENTE</span></div><div class="metrics">
+        <article class="metric hero-metric"><span>PUISSANCE</span><div><b id="watts">—</b><small>W</small></div><footer>instantanée</footer></article>
+        <article class="metric"><span>CADENCE</span><div><b id="spm">—</b><small>SPM</small></div><footer>coups par minute</footer></article>
+        <article class="metric"><span>ALLURE</span><div><b id="pace">—:—</b><small>/500 m</small></div><footer>temps par 500 mètres</footer></article>
+        <article class="metric"><span>DISTANCE</span><div><b id="distance">—</b><small>m</small></div><footer><span id="strokes">—</span> coups</footer></article>
+      </div></section>
+      <section class="control-grid"><article class="panel resistance"><div class="section-head"><div><span class="eyebrow">COMMANDE OPTIONNELLE</span><h2>Résistance</h2></div><span class="dial-icon" aria-hidden="true">↗</span></div><div class="resistance-read"><span id="level-current">—</span><small>NIVEAU</small></div><div class="adjust-row"><button class="button-quiet" id="minus" aria-label="Diminuer la résistance" disabled>−</button><label class="sr-only" for="level-input">Niveau de résistance</label><input id="level-input" type="number" min="0" max="100" step="1" value="5" disabled /><button class="button-quiet" id="plus" aria-label="Augmenter la résistance" disabled>+</button></div><label class="consent"><input id="control-enable" type="checkbox" /><span class="check" aria-hidden="true"></span><span><b>Autoriser le contrôle de la résistance</b><small>Les commandes restent verrouillées tant que cette case n’est pas cochée.</small></span></label><p class="manual-banner" id="manual-banner" hidden>Résistance manuelle · le rameur a refusé plusieurs commandes.</p><p class="caution">Contrôlez toujours le rameur directement. Le support de commande dépend de son micrologiciel.</p></article></section>
+      <section class="log-panel"><div class="section-head"><div><span class="eyebrow">DIAGNOSTIC BLE</span><h2>Journal des trames</h2></div><button class="text-button" id="clear-log">Effacer</button></div><pre class="log-box" id="log" aria-live="polite"><span class="log-placeholder">Les trames hexadécimales reçues et émises apparaîtront ici.</span></pre><div class="log-foot"><span>HEX · RX / TX</span><span>Traitement local uniquement</span></div></section>
+      <footer class="footer"><span>KINOSTAN / 2026</span><span>Interface FTMS indépendante</span><span>LICENCE MIT</span></footer>
+    </main><script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
