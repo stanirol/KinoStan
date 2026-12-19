@@ -1,71 +1,53 @@
-# KinoStan Web
+# Domyos Trainer — étape 1
 
-Console d’entraînement web pour rameur compatible **FTMS** : connexion Bluetooth Low Energy, affichage des données en direct et contrôle facultatif de la résistance. L’application fonctionne localement dans le navigateur; elle n’envoie aucune donnée vers un serveur.
+Base Flutter en français pour explorer une connexion BLE avec certains équipements Domyos : architecture, adaptateurs de protocole et écran de diagnostic. Cette étape ne comprend pas encore de séance guidée.
 
-## Installation et démarrage
+> **Avertissement :** le code BLE n’a pas été testé sur un appareil réel. Le protocole du vélo Domyos UART, ses trames d’initialisation, son keep-alive et les indices de ses mesures sont explicitement **à vérifier**. N’envoyez pas de commandes de contrôle avant d’avoir validé le comportement sur votre matériel.
 
-Prérequis : Node.js et npm. À la racine du projet :
+## Matériel et plateformes
 
-```sh
-npm install
-npm run dev
-```
+- Android avec Bluetooth Low Energy (minSdk 21).
+- iOS 16 ou ultérieur, avec Bluetooth activé.
+- Appareil FTMS (service standard `0x1826`, notamment rameur), ou vélo Domyos utilisant le service UART `49535343-FE7D-4AE5-8FA9-9FAFD205E455`.
+- Le nom « Domyos » ou le service FTMS aide au repérage ; les appareils inconnus peuvent être visibles dans le balayage général.
 
-Ouvrir l’adresse locale indiquée par Vite (habituellement `http://localhost:5173`). Pour publier sur un domaine, le site doit être servi en HTTPS.
+## Prérequis et lancement
 
-## Navigateurs
+1. Installer le SDK Flutter stable (Dart 3.3 ou supérieur) et1. Installer le SDK Flutter stable (Dart 3.3 ou supérieur) et un environnement Android/iOS adapté.
+2. Depuis la racine du dépôt, exécuter `flutter create --org io.github.stanirol --platforms android,ios .` pour générer la structure native complète, notamment les fichiers Gradle/Xcode et les wrappers manquants. Si la commande remplace les réglages natifs personnalisés, recopier les permissions de `android/app/src/main/AndroidManifest.xml` et les clés de `ios/Runner/Info.plist` fournies ici.
+3. Régler la version Android minimale sur **21** et iOS sur **16.0** dans les fichiers de build générés.
+4. Exécuter `flutter pub get`, puis `flutter run` sur un appareil physique compatible BLE. Vérifier également `flutter analyze`.
 
-Web Bluetooth est pris en charge ici avec **Chrome ou Microsoft Edge**. **Safari et iOS ne sont pas pris en charge**, notamment parce que Safari sur iOS ne fournit pas l’API Web Bluetooth requise. Le navigateur doit autoriser l’accès Bluetooth.
+Les permissions de balayage et connexion Bluetooth Android 12+, les permissions Bluetooth historiques plafonnées à l’API 30, `neverForLocation`, `WAKE_LOCK` et la fonctionnalité BLE sont déclarés dans le manifeste fourni. La localisation peut être requise par d’anciens appareils Android. iOS fournit la description d’usage Bluetooth en français et les modes de fond `bluetooth-central` et `audio`.
 
-## Utilisation
+## Écran de diagnostic
 
-1. Mettre le rameur sous tension, puis ouvrir l’application dans Chrome ou Edge.
-2. Cliquer sur **Connecter le rameur** et sélectionner l’appareil dans la fenêtre Bluetooth.
-3. Les données disponibles (cadence, puissance, allure, distance et coups) s’affichent à la réception des notifications FTMS; les trames sont consultables dans le journal.
-4. Le contrôle de résistance est désactivé par défaut. Cocher **Autoriser le contrôle de la résistance** pour activer les boutons +/−, puis n’effectuer que de petits changements en vérifiant le rameur. Certaines machines ou versions de micrologiciel peuvent refuser les commandes. Après cinq refus consécutifs, le contrôle est signalé comme manuel et les commandes s’arrêtent.
-5. Utiliser **Déconnecter** pour terminer la session.
+1. Autoriser Bluetooth (et, si le système l’exige, la localisation), toucher l’icône de balayage et réveiller l’appareil.
+2. Sélectionner l’équipement par nom/adresse et contrôler le protocole reconnu après connexion.
+3. Sur rameur FTMS, contrôler les caractéristiques, les mesures en direct et la plage de résistance. Le contrôle FTMS n’est sollicité qu’après action explicite sur **« Autoriser le contrôle »**. Utiliser ensuite les boutons de résistance. Après cinq refus consécutifs, les commandes sont bloquées et le mode manuel est signalé.
+4. Sur vélo UART, examiner et éditer le gabarit `F0 AD {R}`, les indices de réception, les trames init/keep-alive et leur checksum. Les valeurs initiales sont expérimentales et sauvegardées en JSON dans les préférences locales, par identifiant d’appareil.
+5. Le champ hex brut accepte des octets séparés ou contigus. Le journal permet pause, copie et effacement ; il consigne les trames TX/RX ainsi que les statuts.
 
-La commande de résistance est toujours protégée par une autorisation explicite de l’utilisateur et n’est envoyée que lorsque le rameur est connecté. Le fonctionnement et l’échelle de résistance peuvent dépendre du modèle et du micrologiciel; vérifier la machine réelle avant tout usage.
+## Architecture (étape 1)
 
-## Compilation
+- `lib/ble/ble_manager.dart` : permissions, balayage, favoris, connexion et reconnexion (trois tentatives immédiates puis nouvelle série toutes les 15 secondes pendant une session).
+- `lib/ble/fitness_device.dart` : modèle de données commun.
+- `lib/ble/ftms_rower_adapter.dart` : décodage de Rower Data FTMS `0x2AD1`, fonctionnalités `0x2ACC`, plage `0x2AD6` et contrôle explicite `0x2AD9`.
+- `lib/ble/domyos_bike_adapter.dart` : UART expérimental, configuration JSON et checksum par somme modulo 256.
+- `lib/ble/ble_log.dart` : journal singleton TX/RX et utilitaires hexadécimaux.
+- `lib/ui/debug/ble_debug_screen.dart` : écran de diagnostic. `workout/`, `player/` et `history/` sont réservés aux prochaines étapes.
 
-```sh
-npm run build
-npm run preview
-```
+## Feuille de route
 
-## Publier avec Git
+1. **Étape actuelle — architecture, BLE et écran debug.**
+2. Valider et stabiliser les protocoles sur les équipements réels ; fiabiliser les autorisations, reconnexions et contrôles.
+3. Construire les séances d’entraînement, la lecture audio et les profils/configurations.
+4. Ajouter l’historique, les graphiques, l’export/partage et les tests de bout en bout.
 
-Créer un dépôt GitHub, puis remplacer `VOTRE-UTILISATEUR` et `VOTRE-DEPOT` par vos valeurs :
+## Statut et limites
 
-```sh
-git init
-git add .
-git commit -m "Initialise KinoStan Web"
-git branch -M main
-git remote add origin https://github.com/VOTRE-UTILISATEUR/VOTRE-DEPOT.git
-git push -u origin main
-```
-
-Pour publier une mise à jour :
-
-```sh
-git add .
-git commit -m "Décrit la mise à jour"
-git push
-```
-
-## Publication sur GitHub Pages
-
-Le dépôt inclut un workflow GitHub Actions qui compile l’application et publie le dossier `dist` sur GitHub Pages à chaque `push` sur `main` (ou manuellement depuis l’onglet **Actions**). Pour activer la publication :
-
-1. Pousser le projet sur GitHub, sur la branche `main`.
-2. Dans le dépôt, ouvrir **Settings > Pages**.
-3. Dans **Build and deployment**, choisir **Source: GitHub Actions**.
-4. Vérifier l’exécution du workflow **Deploy to GitHub Pages** dans **Actions**. Une fois terminé, ouvrir l’URL Pages indiquée par GitHub.
-
-La compilation utilise des chemins relatifs afin de fonctionner sous le sous-chemin d’un dépôt GitHub Pages. Le site nécessite HTTPS et un navigateur compatible avec Web Bluetooth. Sur iPhone et iPad, tous les navigateurs iOS, Firefox compris, reposent sur WebKit et ne fournissent pas cette API; le bouton de connexion est donc désactivé et un avertissement s’affiche.
+Cette archive est le code de l’étape 1, **pas une application certifiée ni un protocole confirmé**. Le SDK Flutter n’était pas disponible dans l’environnement de préparation ; `flutter pub get`, `flutter analyze` et les compilations Android/iOS n’ont donc pas été exécutés. Les noms d’API FlutterBluePlus et les versions de dépendances restent à confirmer avec le SDK Flutter installé. Validation manuelle du code et intégrité de l’archive uniquement.
 
 ## Licence
 
-MIT — voir [`LICENSE`](LICENSE).
+MIT — voir [LICENSE](LICENSE).
